@@ -29,8 +29,11 @@ python3 build.py
 
 Common options:
 
-- `--mode {all,shared,static}` (default: `all`)
-- `--arch <x64|arm64>` (auto-detected by default)
+- `--target {host,android,ios,iossim}` (default: `host`)
+- `--mode {all,shared,static}` (default: `all` for `host`/`android`, `static` for `ios`/`iossim`)
+- `--arch <x64|arm64>` (auto-detected for `host`; default `arm64` for mobile)
+- `--android-api <level>` (default: `ANDROID_API` env var or `34`)
+- `--ios-min-os <version>` (default: `IOS_MIN_OS` / `IOS_SIM_MIN` env var or `18.0`)
 - `--jobs <n>` (default: CPU count)
 - `--verify-only` (check expected artifacts without building)
 - `--dry-run` (print planned commands without executing them)
