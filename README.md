@@ -20,3 +20,17 @@ Raw C bindings live in `vendor/duckdb/raw`:
 ```odin
 import duckdb_raw "vendor/duckdb/raw"
 ```
+
+## Building Native Libraries
+
+```sh
+python3 build.py
+```
+
+Common options:
+
+- `--mode {all,shared,static}` (default: `all`)
+- `--arch <x64|arm64>` (auto-detected by default)
+- `--jobs <n>` (default: CPU count)
+- `--verify-only` (check expected artifacts without building)
+- `--dry-run` (print planned commands without executing them)
